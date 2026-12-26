@@ -1,0 +1,32 @@
+# 最激進的更新策略：這個專案不需要保留舊版相容性，一律追最新版。
+# - 每天檢查（daily 只跑週一至週五，所以改用 cron）
+# - 不設 ignore／allow，major 版本也照樣更新
+# - 不分組：某個套件升級失敗時，不會卡住其他套件
+version: 2
+
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 * * *"
+      timezone: Asia/Taipei
+    # 一律把版本下限拉到最新版，而不是放寬範圍來相容舊版。
+    versioning-strategy: increase
+    open-pull-requests-limit: 100
+    # Dependabot 預設會等新版發布滿 3 天；全部排除即可在發布後立即更新。
+    # 文件規定天數為 1–90，所以用 exclude 停用，而不是把天數設成 0。
+    cooldown:
+      default-days: 1
+      exclude: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 * * *"
+      timezone: Asia/Taipei
+    open-pull-requests-limit: 100
+    cooldown:
+      default-days: 1
+      exclude: ["*"]

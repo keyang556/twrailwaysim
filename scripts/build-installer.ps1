@@ -128,7 +128,7 @@ if ($missingWxWarnings.Count -gt 0) {
     throw "PyInstaller reported a missing wx module. Recreate the build environment with .[installer] before packaging a release."
 }
 $knownOptionalPygameWarnings =
-    "missing module named '?pygame\.(?:_common|overlay|cdrom)'?"
+    "missing module named '?pygame\.(?:_common|overlay|cdrom|__file__)'?"
 $missingAudioWarnings = @(
     Select-String -LiteralPath $pyInstallerWarningFile -Pattern 'missing module named [''"]?(pygame|sdl2?)([.''"]|$)' |
         Where-Object { $_.Line -notmatch $knownOptionalPygameWarnings }

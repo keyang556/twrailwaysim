@@ -606,7 +606,7 @@ python -m railway_sim.audio --system mrt import "…/mrt/廣播/淡水信義線"
 臺鐵廣播是 Ogg Vorbis，Windows 內建的播放元件（wxPython 用的 Media Foundation）
 **不解這個格式**（本專案實測過），因此播放後端依序嘗試：
 
-1. `pygame`（`pip install railway-sim[audio]`）— 內建 SDL_mixer，可直接播 Ogg。
+1. `pygame-ce`（`pip install railway-sim[audio]`）— 內建 SDL_mixer，可直接播 Ogg。
 2. `ffplay`（`ffmpeg` 隨附，在 `PATH` 上就能用）。
 3. 都沒有 → 只播文字。
 
