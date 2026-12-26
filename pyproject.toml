@@ -18,7 +18,7 @@ gui = ["wxPython>=4.2"]
 # 沒有 Python 3.14 以上的 Windows wheel）。沒有安裝時會改用 PATH 上的 ffplay，
 # 兩者都沒有就只播文字，遊戲功能不受影響（規格 §20.1）。
 audio = ["pygame-ce>=2.5"]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=9.2.0"]
 installer = [
     "pyinstaller==6.21.0",
     "wxPython==4.4.0",
