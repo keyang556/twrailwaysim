@@ -17,12 +17,12 @@ gui = ["wxPython>=4.2"]
 # 格式；pygame-ce 內建 SDL_mixer 可以直接播（import 名稱仍是 pygame；原版 pygame
 # 沒有 Python 3.14 以上的 Windows wheel）。沒有安裝時會改用 PATH 上的 ffplay，
 # 兩者都沒有就只播文字，遊戲功能不受影響（規格 §20.1）。
-audio = ["pygame-ce>=2.5"]
+audio = ["pygame-ce>=2.5.9"]
 dev = ["pytest>=9.2.0"]
 installer = [
     "pyinstaller==6.22.3",
     "wxPython==4.4.0",
-    "pygame-ce>=2.5",
+    "pygame-ce>=2.5.9",
 ]
 
 [project.scripts]
