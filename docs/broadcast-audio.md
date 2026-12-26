@@ -242,7 +242,7 @@ DR1000 的例外由 `data/trains.json` 的 `has_broadcast: false` 決定，不�
 **不解這個格式**——本專案以 `wx.media.MediaCtrl` 實測過，同一個控制項載入 WAV
 會回報長度，載入 Ogg 則永遠沒有 `EVT_MEDIA_LOADED`。因此播放後端依序嘗試：
 
-1. `pygame`（`pip install railway-sim[audio]`）— 內建 SDL_mixer，可直接播 Ogg。
+1. `pygame-ce`（`pip install railway-sim[audio]`）— 內建 SDL_mixer，可直接播 Ogg。
 2. `ffplay`（`ffmpeg` 隨附，在 `PATH` 上就能用）。
 3. 都沒有 → 只播文字。
 

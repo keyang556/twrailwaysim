@@ -22,7 +22,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: "3.13"
+          # 一律使用最新的穩定版 Python，不固定版本。
+          python-version: "3.x"
+          check-latest: true
           cache: pip
           cache-dependency-path: pyproject.toml
 
@@ -43,7 +45,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: "3.13"
+          # 一律使用最新的穩定版 Python，不固定版本。
+          python-version: "3.x"
+          check-latest: true
           cache: pip
           cache-dependency-path: pyproject.toml
 
@@ -52,7 +56,8 @@ jobs:
 
       - name: Install Inno Setup
         shell: pwsh
-        run: choco install innosetup --version=6.7.1 --source=https://community.chocolatey.org/api/v2/ --yes --no-progress --limit-output
+        # upgrade 會在未安裝時安裝、已安裝時升級到最新版。
+        run: choco upgrade innosetup --source=https://community.chocolatey.org/api/v2/ --yes --no-progress --limit-output
 
       - name: Build and smoke-test installer
         shell: pwsh
