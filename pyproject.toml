@@ -20,7 +20,7 @@ gui = ["wxPython>=4.2"]
 audio = ["pygame-ce>=2.5"]
 dev = ["pytest>=9.2.0"]
 installer = [
-    "pyinstaller==6.21.0",
+    "pyinstaller==6.22.3",
     "wxPython==4.4.0",
     "pygame-ce>=2.5",
 ]
